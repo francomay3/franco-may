@@ -127,6 +127,17 @@ export const PROJECTS: Project[] = [
     tags: ['Swift', 'AppKit', 'macOS'],
   },
   {
+    slug: 'paint',
+    title: 'Paint',
+    summary:
+      'One shared 1920×1080 canvas in the spirit of MS Paint. Everyone paints on it at once, one pixel at a time.',
+    start: '2026-12',
+    end: '2026-12',
+    kind: 'demo',
+    href: '/paint',
+    tags: ['Canvas', 'Realtime', 'Firebase'],
+  },
+  {
     slug: 'hackertube',
     title: 'HackerTube',
     summary: 'A video feed for programmers, ranked by what you react to.',

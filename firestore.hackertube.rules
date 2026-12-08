@@ -20,5 +20,18 @@ service cloud.firestore {
     match /ht_users/{uid} {
       allow read, write: if allowed() && request.auth.uid == uid;
     }
+    // The shared /paint canvas: 144 tiles of 120x120 pixels, 4 bits each.
+    // Anyone may read and paint; there is no sign-in. A write must be a
+    // well-formed tile whose version goes up by exactly one.
+    match /paint_tiles/{tile} {
+      allow read: if true;
+      allow create: if tile.matches('^([0-9]|1[0-5])_[0-8]$')
+        && request.resource.data.keys().hasOnly(['px', 'v'])
+        && request.resource.data.px.size() == 7200
+        && request.resource.data.v == 1;
+      allow update: if request.resource.data.keys().hasOnly(['px', 'v'])
+        && request.resource.data.px.size() == 7200
+        && request.resource.data.v == resource.data.v + 1;
+    }
   }
 }

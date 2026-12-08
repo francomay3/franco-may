@@ -1,0 +1,224 @@
+.window {
+  --button-face: #c0c0c0;
+  --button-hilight: #fff;
+  --button-light: #dfdfdf;
+  --button-shadow: #808080;
+  --button-dk-shadow: #000;
+  --app-workspace: #808080;
+
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--button-face);
+  color: #000;
+  font:
+    12px 'Segoe UI',
+    Tahoma,
+    sans-serif;
+  user-select: none;
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 18px;
+  margin: 2px;
+  padding: 0 3px;
+  background: linear-gradient(to right, #000080, #1084d0);
+  color: #fff;
+  font-weight: bold;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 2px;
+  gap: 2px;
+}
+
+.toolbox {
+  flex: none;
+  width: 54px;
+  padding: 3px;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2, 25px);
+}
+
+.tool,
+.zoomButton {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 0;
+  background: var(--button-face);
+  color: #000;
+  font:
+    bold 14px 'Segoe UI',
+    Tahoma,
+    sans-serif;
+  cursor: default;
+  box-shadow:
+    inset -1px -1px var(--button-dk-shadow),
+    inset 1px 1px var(--button-hilight),
+    inset -2px -2px var(--button-shadow),
+    inset 2px 2px var(--button-light);
+}
+
+.tool:active,
+.tool[aria-pressed='true'],
+.zoomButton:active {
+  background-image: repeating-conic-gradient(
+    var(--button-hilight) 0% 25%,
+    var(--button-face) 0% 50%
+  );
+  background-size: 2px 2px;
+  box-shadow:
+    inset 1px 1px var(--button-dk-shadow),
+    inset -1px -1px var(--button-hilight),
+    inset 2px 2px var(--button-shadow),
+    inset -2px -2px var(--button-light);
+}
+
+.pencilIcon {
+  width: 16px;
+  height: 16px;
+  background: url('/paint/tools.png') -96px 0 no-repeat;
+  image-rendering: pixelated;
+}
+
+.zoomBox {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, 25px);
+}
+
+.sunken {
+  box-shadow:
+    inset 1px 1px var(--button-shadow),
+    inset -1px -1px var(--button-hilight),
+    inset 2px 2px var(--button-dk-shadow),
+    inset -2px -2px var(--button-light);
+}
+
+.workspace {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--app-workspace);
+  touch-action: none;
+  cursor:
+    url('/paint/pencil.png') 13 23,
+    crosshair;
+}
+
+.workspace[data-tool='pan'] {
+  cursor: grab;
+}
+
+.workspace[data-panning='true'] {
+  cursor: grabbing;
+}
+
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  box-shadow: 0 0 0 1px #000;
+}
+
+.canvas {
+  display: block;
+  width: 1920px;
+  height: 1080px;
+  image-rendering: pixelated;
+  background: #fff;
+}
+
+.colorbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 2px 4px;
+}
+
+.current {
+  position: relative;
+  width: 30px;
+  height: 31px;
+  background-image: repeating-conic-gradient(#fff 0% 25%, #c0c0c0 0% 50%);
+  background-size: 2px 2px;
+}
+
+.currentSecondary,
+.currentPrimary {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  box-shadow:
+    inset 1px 1px var(--button-shadow),
+    inset -1px -1px var(--button-hilight);
+  border: 1px solid #000;
+}
+
+.currentPrimary {
+  left: 3px;
+  top: 4px;
+  z-index: 1;
+}
+
+.currentSecondary {
+  right: 3px;
+  bottom: 3px;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(8, 16px);
+  grid-auto-rows: 16px;
+}
+
+.swatch {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  cursor: default;
+  box-shadow:
+    inset 1px 1px var(--button-shadow),
+    inset -1px -1px var(--button-hilight);
+}
+
+.statusbar {
+  flex: none;
+  display: flex;
+  gap: 2px;
+  height: 22px;
+  padding: 1px 2px;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+}
+
+.fieldGrow {
+  flex: 1;
+}
