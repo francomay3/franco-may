@@ -11,6 +11,7 @@ import {
   IconMail,
   IconMoodSmile,
   IconPalette,
+  IconPencil,
 } from '@tabler/icons-react';
 
 export type NavLink = {
@@ -105,6 +106,11 @@ export const NAV_ITEMS: NavItem[] = [
         href: '/painting',
         match: '/painting',
         icon: <IconPalette size={16} stroke={1.5} />,
+      },
+      {
+        label: 'Paint',
+        href: '/paint',
+        icon: <IconPencil size={16} stroke={1.5} />,
       },
     ],
   },
