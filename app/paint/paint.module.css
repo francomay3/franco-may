@@ -222,3 +222,50 @@
 .fieldGrow {
   flex: 1;
 }
+
+/*
+ * Small screens (phones, and phones on their side): the canvas gets the whole
+ * window. The title and status bars go, and the tools and colors float over
+ * the corners. Pinch zooms, so the zoom buttons go too.
+ */
+@media (width <= 600px), (height <= 500px) {
+  .titlebar,
+  .statusbar,
+  .zoomBox {
+    display: none;
+  }
+
+  .body {
+    padding: 0;
+    gap: 0;
+  }
+
+  .workspace {
+    box-shadow: none;
+  }
+
+  .toolbox,
+  .colorbar {
+    position: absolute;
+    z-index: 1;
+    background: var(--button-face);
+    box-shadow:
+      inset -1px -1px var(--button-dk-shadow),
+      inset 1px 1px var(--button-hilight),
+      inset -2px -2px var(--button-shadow),
+      inset 2px 2px var(--button-light);
+  }
+
+  .toolbox {
+    top: 8px;
+    left: 8px;
+    width: auto;
+    padding: 4px;
+  }
+
+  .colorbar {
+    bottom: 8px;
+    left: 8px;
+    padding: 4px;
+  }
+}
