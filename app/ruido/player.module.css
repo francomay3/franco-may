@@ -141,6 +141,11 @@
   border-radius: 30px;
 }
 
+.panel small a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
 .controls button:first-child {
   flex: 1;
   background: #ffdbab;

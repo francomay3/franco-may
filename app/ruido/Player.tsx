@@ -147,6 +147,15 @@ export default function Player() {
           Empezá con el volumen bajo. Podés bloquear la pantalla después de
           darle play.
         </small>
+        <small>
+          <a
+            href="/ruido/creditos.txt"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Créditos de las grabaciones
+          </a>
+        </small>
       </div>
     </main>
   );

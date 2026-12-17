@@ -1,0 +1,13 @@
+Lluvia
+«Rain» de ezwa (PDSounds, n.º 682). Dominio público.
+https://commons.wikimedia.org/wiki/File:Rain_(1).ogg
+
+Olas
+«Oceanwavescrushing» de Luftrum, grabada en Røsnæs, Dinamarca.
+https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg
+Licencia Creative Commons Atribución 3.0 Unported (CC BY 3.0)
+https://creativecommons.org/licenses/by/3.0/
+
+Para este reproductor se seleccionaron fragmentos, se ajustaron las
+frecuencias y el volumen y se crearon bucles con transiciones suaves
+y finales de volumen decreciente. Las olas mezclan dos fragmentos.
